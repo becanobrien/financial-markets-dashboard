@@ -5,6 +5,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from macro import show_macro
+from news import show_news, show_briefing, show_calendar
 
 # PAGE CONFIGURATION
 st.set_page_config(
@@ -320,6 +321,7 @@ st.sidebar.caption("Intelligence & Analytics")
 page = st.sidebar.radio(
     "Navigation",
     [
+        "Morning Briefing",
         "Market Overview",
         "Equities",
         "Foreign Exchange",
@@ -327,8 +329,11 @@ page = st.sidebar.radio(
         "Commodities",
         "Cryptocurrency",
         "Macroeconomics",
-        "Risk Analytics"
-    ]
+        "Risk Analytics",
+        "Financial News",
+        "Economic Calendar"
+    ],
+    index=1
 )
 
 period = st.sidebar.selectbox(
@@ -343,7 +348,7 @@ if st.sidebar.button("Refresh Market Data"):
 
 st.sidebar.divider()
 st.sidebar.caption("Developed by Becan O'Brien")
-st.sidebar.caption("Version 3.0")
+st.sidebar.caption("Version 4.0")
 
 # MAIN HEADER
 st.title("Global Markets Terminal")
@@ -591,6 +596,18 @@ elif page == "Risk Analytics":
 
     else:
         st.info("Select at least two available assets.")
+
+# MORNING BRIEFING
+elif page == "Morning Briefing":
+    show_briefing(market_snapshot(OVERVIEW))
+
+# FINANCIAL NEWS
+elif page == "Financial News":
+    show_news()
+
+# ECONOMIC CALENDAR
+elif page == "Economic Calendar":
+    show_calendar()
 
 # FOOTER
 st.divider()
