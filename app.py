@@ -4,6 +4,7 @@ import yfinance as yf
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+from macro import show_macro
 
 # PAGE CONFIGURATION
 st.set_page_config(
@@ -325,6 +326,7 @@ page = st.sidebar.radio(
         "Fixed Income",
         "Commodities",
         "Cryptocurrency",
+        "Macroeconomics",
         "Risk Analytics"
     ]
 )
@@ -341,7 +343,7 @@ if st.sidebar.button("Refresh Market Data"):
 
 st.sidebar.divider()
 st.sidebar.caption("Developed by Becan O'Brien")
-st.sidebar.caption("Version 2.0")
+st.sidebar.caption("Version 3.0")
 
 # MAIN HEADER
 st.title("Global Markets Terminal")
@@ -465,6 +467,10 @@ elif page == "Commodities":
 # CRYPTOCURRENCY
 elif page == "Cryptocurrency":
     asset_page("Digital Asset Markets", CRYPTO, period)
+
+# MACROECONOMICS
+elif page == "Macroeconomics":
+    show_macro()
 
 # RISK ANALYTICS
 elif page == "Risk Analytics":
