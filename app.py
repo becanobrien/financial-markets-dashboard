@@ -5,6 +5,11 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from macro import show_macro
+from research import (
+    show_journal,
+    show_watchlist,
+    show_portfolio
+)
 
 # PAGE CONFIGURATION
 st.set_page_config(
@@ -320,6 +325,7 @@ st.sidebar.caption("Intelligence & Analytics")
 page = st.sidebar.radio(
     "Navigation",
     [
+        "Morning Briefing",
         "Market Overview",
         "Equities",
         "Foreign Exchange",
@@ -327,8 +333,14 @@ page = st.sidebar.radio(
         "Commodities",
         "Cryptocurrency",
         "Macroeconomics",
-        "Risk Analytics"
-    ]
+        "Risk Analytics",
+        "Financial News",
+        "Economic Calendar",
+        "Market Journal",
+        "Investment Watchlist",
+        "Portfolio Tracker"
+    ],
+    index=0
 )
 
 period = st.sidebar.selectbox(
@@ -343,7 +355,7 @@ if st.sidebar.button("Refresh Market Data"):
 
 st.sidebar.divider()
 st.sidebar.caption("Developed by Becan O'Brien")
-st.sidebar.caption("Version 3.0")
+st.sidebar.caption("Version 5.0")
 
 # MAIN HEADER
 st.title("Global Markets Terminal")
@@ -591,6 +603,18 @@ elif page == "Risk Analytics":
 
     else:
         st.info("Select at least two available assets.")
+
+# MARKET JOURNAL
+elif page == "Market Journal":
+    show_journal()
+
+# INVESTMENT WATCHLIST
+elif page == "Investment Watchlist":
+    show_watchlist()
+
+# PORTFOLIO TRACKER
+elif page == "Portfolio Tracker":
+    show_portfolio()
 
 # FOOTER
 st.divider()
