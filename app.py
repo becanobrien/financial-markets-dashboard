@@ -1,10 +1,11 @@
-
 import streamlit as st
 import yfinance as yf
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+
 from macro import show_macro
+from news import show_news, show_briefing, show_calendar
 from research import (
     show_journal,
     show_watchlist,
@@ -604,6 +605,19 @@ elif page == "Risk Analytics":
     else:
         st.info("Select at least two available assets.")
 
+
+# MORNING BRIEFING
+elif page == "Morning Briefing":
+    show_briefing(market_snapshot(OVERVIEW))
+
+# FINANCIAL NEWS
+elif page == "Financial News":
+    show_news()
+
+# ECONOMIC CALENDAR
+elif page == "Economic Calendar":
+    show_calendar()
+
 # MARKET JOURNAL
 elif page == "Market Journal":
     show_journal()
@@ -615,6 +629,14 @@ elif page == "Investment Watchlist":
 # PORTFOLIO TRACKER
 elif page == "Portfolio Tracker":
     show_portfolio()
+
+# FOOTER
+st.divider()
+st.caption(
+    "Source: Yahoo Finance via yfinance. Data may be delayed "
+    "or incomplete. Returns exclude dividends and trading costs. "
+    "For educational and informational purposes only."
+)
 
 # FOOTER
 st.divider()
