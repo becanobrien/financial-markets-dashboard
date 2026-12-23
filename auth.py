@@ -116,7 +116,7 @@ def show_auth():
                         "password": new_password,
                         "options": {
                             "email_redirect_to":
-                                "https://becan-markets-v-6.streamlit.app"
+                                "https://becan-markets-v6.streamlit.app"
                         }
                     })
 
