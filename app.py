@@ -6,6 +6,7 @@ import plotly.graph_objects as go
 
 from macro import show_macro
 from news import show_news, show_briefing, show_calendar
+from auth import show_auth, require_login
 from research import (
     show_journal,
     show_watchlist,
@@ -339,7 +340,8 @@ page = st.sidebar.radio(
         "Economic Calendar",
         "Market Journal",
         "Investment Watchlist",
-        "Portfolio Tracker"
+        "Portfolio Tracker",
+        "Account"
     ],
     index=0
 )
@@ -356,7 +358,7 @@ if st.sidebar.button("Refresh Market Data"):
 
 st.sidebar.divider()
 st.sidebar.caption("Developed by Becan O'Brien")
-st.sidebar.caption("Version 5.0")
+st.sidebar.caption("Version 6.0")
 
 # MAIN HEADER
 st.title("Global Markets Terminal")
@@ -618,17 +620,26 @@ elif page == "Financial News":
 elif page == "Economic Calendar":
     show_calendar()
 
+
 # MARKET JOURNAL
 elif page == "Market Journal":
-    show_journal()
+    if require_login():
+        show_journal()
 
 # INVESTMENT WATCHLIST
 elif page == "Investment Watchlist":
-    show_watchlist()
+    if require_login():
+        show_watchlist()
 
 # PORTFOLIO TRACKER
 elif page == "Portfolio Tracker":
-    show_portfolio()
+    if require_login():
+        show_portfolio()
+
+# ACCOUNT
+elif page == "Account":
+    show_auth()
+
 
 # FOOTER
 st.divider()
