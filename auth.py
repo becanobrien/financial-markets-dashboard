@@ -115,8 +115,10 @@ def show_auth():
                         "email": new_email.strip(),
                         "password": new_password,
                         "options": {
-                            "email_redirect_to":
-                                "https://becan-markets-v6.streamlit.app"
+                            "email_redirect_to": st.secrets["supabase"].get(
+    "redirect_url",
+    "https://becan-markets.streamlit.app"
+)
                         }
                     })
 
